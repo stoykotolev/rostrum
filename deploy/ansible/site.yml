@@ -1,0 +1,8 @@
+- name: "Setup Rostrum server"
+  hosts: rostrum_servers
+  become: true
+  tasks:
+    - name: "Update package list"
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
