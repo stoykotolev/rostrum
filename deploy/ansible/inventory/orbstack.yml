@@ -1,0 +1,5 @@
+rostrum_servers:
+  hosts:
+    rostrum@orb:
+      ansible_user: rostrum
+      ansible_python_interpreter: /usr/bin/python3
