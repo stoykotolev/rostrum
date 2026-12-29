@@ -41,3 +41,8 @@
         name: caddy
         state: started
         enabled: true
+    - name: "Copy rostrumd"
+      ansible.builtin.copy:
+        src: "../../bin/rostrumd-linux-{{ ansible_architecture }}"
+        dest: /usr/local/bin/rostrumd
+        mode: "0755"
