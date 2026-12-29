@@ -15,3 +15,29 @@
         name: docker
         state: started
         enabled: true
+    - name: "Install python3-debian"
+      ansible.builtin.apt:
+        name: python3-debian
+        state: present
+    - name: "Add Caddy repo"
+      ansible.builtin.deb822_repository:
+        name: caddy
+        types: deb
+        suites: any-version
+        components: main
+        uris: https://dl.cloudsmith.io/public/caddy/stable/deb/debian
+        signed_by: https://dl.cloudsmith.io/public/caddy/stable/gpg.key
+      register: caddy_repo
+    - name: "Update package list after adding the Caddy repo"
+      ansible.builtin.apt:
+        update_cache: true
+      when: caddy_repo.changed
+    - name: "Install caddy"
+      ansible.builtin.apt:
+        name: caddy
+        state: present
+    - name: "Run caddy"
+      ansible.builtin.systemd_service:
+        name: caddy
+        state: started
+        enabled: true
