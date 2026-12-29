@@ -52,14 +52,22 @@
         src: "../../bin/rostrumd-linux-{{ ansible_architecture }}"
         dest: /usr/local/bin/rostrumd
         mode: "0755"
+      notify: Restart rostrumd
     - name: "Copy rostrumd service file"
       ansible.builtin.copy:
         src: files/rostrumd.service
         dest: /etc/systemd/system/rostrumd.service
         mode: "0644"
+      notify: Restart rostrumd
     - name: "Run rostrum daemon"
       ansible.builtin.systemd_service:
         name: rostrumd
         state: started
         enabled: true
+        daemon_reload: true
+  handlers:
+    - name: "Restart rostrumd"
+      ansible.builtin.systemd_service:
+        name: rostrumd
+        state: restarted
         daemon_reload: true
