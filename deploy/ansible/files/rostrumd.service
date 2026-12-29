@@ -1,0 +1,15 @@
+[Unit]
+Description=The rostrumd service used for managing your hosting platform
+After=network-online.target docker.service
+Wants=network-online.target docker.service
+
+[Service]
+ExecStart=/usr/local/bin/rostrumd
+Restart=always
+RestartSec=2
+User=rostrumd
+Group=rostrumd
+
+[Install]
+WantedBy=multi-user.target
+

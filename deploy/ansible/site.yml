@@ -41,8 +41,25 @@
         name: caddy
         state: started
         enabled: true
+    - name: "Set rostrumd user"
+      ansible.builtin.user:
+        name: rostrumd
+        system: true
+        shell: /usr/sbin/nologin
+        create_home: false
     - name: "Copy rostrumd"
       ansible.builtin.copy:
         src: "../../bin/rostrumd-linux-{{ ansible_architecture }}"
         dest: /usr/local/bin/rostrumd
         mode: "0755"
+    - name: "Copy rostrumd service file"
+      ansible.builtin.copy:
+        src: files/rostrumd.service
+        dest: /etc/systemd/system/rostrumd.service
+        mode: "0644"
+    - name: "Run rostrum daemon"
+      ansible.builtin.systemd_service:
+        name: rostrumd
+        state: started
+        enabled: true
+        daemon_reload: true
