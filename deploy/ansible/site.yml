@@ -47,6 +47,8 @@
         system: true
         shell: /usr/sbin/nologin
         create_home: false
+        groups: docker
+        append: true
     - name: "Copy rostrumd"
       ansible.builtin.copy:
         src: "../../bin/rostrumd-linux-{{ ansible_architecture }}"
