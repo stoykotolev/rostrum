@@ -31,6 +31,21 @@ func main() {
 		}
 	}()
 
+	deployer, err := NewDockerDeployer()
+	if err != nil {
+		slog.Error("Failed starting deployer", "error", err)
+		os.Exit(1)
+	}
+
+	_, se := deployer.Start(ctx, Container{
+		Name:  "whoami",
+		Image: "traefik/whoami",
+	})
+
+	if se != nil {
+		slog.Error("Failed starting whoami", "error", se)
+	}
+
 	<-ctx.Done()
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
